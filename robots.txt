@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://25t7-artifacts.netlify.app/sitemap.xml

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===== 25t7 SEO START ===== -->
+<title>25t7 - Art, Ideas, Crafts & Artifacts | Post, Buy & Sell Art in Uganda</title>
+<meta name="description" content="25t7 is Uganda's art marketplace. Post taper fade statues, art, crafts, decor, fashion and business ideas. Create channels, comment, order direct from artists. Join 25t7 today.">
+<meta name="keywords" content="25t7, 25t7 artifacts, art Uganda, taper fade statue, artifacts, crafts Uganda, decor, art marketplace, buy art Uganda, Kampala art">
+<meta name="author" content="25t7">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://25t7-artifacts.netlify.app/">
+<!-- Google Verification - REPLACE the content below with your code from Search Console -->
+<meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_CODE_HERE">
+<!-- For WhatsApp / Facebook / Google sharing -->
+<meta property="og:title" content="25t7 - Art, Ideas & Beyond">
+<meta property="og:description" content="Post art, taper fade statues, crafts & ideas. Create channels, comment and order direct from artists.">
+<meta property="og:image" content="https://25t7-artifacts.netlify.app/icon.png">
+<meta property="og:url" content="https://25t7-artifacts.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google Structured Data - Helps Google show you as a website -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"25t7","url":"https://25t7-artifacts.netlify.app/","description":"Uganda art marketplace for artifacts, crafts, decor and ideas.","potentialAction":{"@type":"SearchAction","target":"https://25t7-artifacts.netlify.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<!-- ===== 25t7 SEO END ===== -->
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:#fff}
+header{position:sticky;top:0;background:#000;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #d4af37;z-index:10}
+.logo{font-size:28px;font-weight:900;color:#d4af37}.logo span{color:#fff;font-size:12px;display:block;letter-spacing:3px}
+button{background:#d4af37;color:#000;border:0;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.btn2{background:#222;color:#fff;border:1px solid #d4af37}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#111}
+nav button{white-space:nowrap}
+main{max-width:650px;margin:auto;padding:12px}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:14px}
+input,textarea,select{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.media img,.media video{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
+.full{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:99;padding:10px}
+.full img,.full video{max-width:100%;max-height:85vh;border-radius:12px}
+.small{color:#aaa;font-size:13px}
+#chat{position:fixed;bottom:12px;right:12px;width:300px;max-width:92vw;background:#fff;color:#000;border-radius:14px;overflow:hidden;z-index:100}
+#chatHead{background:#d4af37;padding:10px;font-weight:800;display:flex;justify-content:space-between;cursor:pointer}
+#chatBody{display:none;padding:10px;max-height:280px;overflow:auto}
+.msg{background:#eee;padding:8px;border-radius:10px;margin:5px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">25t7<span>ART • IDEAS • BEYOND</span></div><div style="display:flex;gap:6px"><button onclick="requireLogin('contact')">Contact 25t7</button><button class="btn2" onclick="show('account')">Account</button></div></header>
+<nav><button onclick="show('feed')">🏠 Feed - View First</button><button onclick="requireLogin('post')">+ Post Idea</button><button onclick="show('channels')">📢 Channels</button><button onclick="show('members')">👥 Member Ideas</button><button onclick="show('admin')">🔐 Admin</button></nav>
+<main>
+<div id="feed"><div class="card"><h1>25t7 - Art, Ideas & Artifacts in Uganda</h1><p>View all posts here first, no login needed to VIEW. To comment, order, contact or post, you must login first.</p><p id="topUser" class="small"></p><button onclick="show('account')">Create Account / Login</button></div><div id="posts"></div></div>
+<div id="post" class="hidden"><div class="card"><h2>+ Post Idea - Multiple Images / Videos, No Limit</h2><input id="pTitle" placeholder="Title - e.g. Taper Fade Statue"><textarea id="pDesc" placeholder="Describe your idea"></textarea><select id="pChannel"><option>General</option></select><label class="small">Select MULTIPLE images / videos</label><input type="file" id="pFiles" multiple accept="image/*,video/*"><button onclick="publish()">Publish Post</button></div></div>
+<div id="channels" class="hidden"><div class="card"><h2>Channels</h2><p>View channels here. To create a channel, post, comment or order, you must login.</p><input id="chName" placeholder="Channel name"><input id="chAdmin" placeholder="Your name (Channel Admin)"><button onclick="createChannel()">Create Channel - Login Required</button></div><div id="channelList"></div></div>
+<div id="members" class="hidden"><div class="card"><h2>Member Ideas</h2><input id="uName" placeholder="Your name"><button onclick="login()">Create Account / Login</button><p id="userInfo" class="small"></p></div><div id="memberPosts"></div></div>
+<div id="contact" class="hidden"><div class="card"><h2>Contact 25t7</h2><p>Login required to contact 25t7.</p><input id="cName" placeholder="Your name"><textarea id="cMsg" placeholder="Your message / order"></textarea><button onclick="contactOwner()">Send to 25t7</button><p id="cDone" class="small"></p></div><div class="card"><h3>Admin Inbox</h3><div id="inbox"></div></div></div>
+<div id="account" class="hidden"><div class="card"><h2>Account - Login Required for Actions</h2><input id="aName" placeholder="Name"><input id="aEmail" placeholder="Email"><button onclick="login()">Create Account / Login</button></div></div>
+<div id="admin" class="hidden"><div class="card"><h2>Admin Login</h2><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><p class="small">Demo: 25t7Admin123</p><div id="adminPanel"></div></div></div>
+</main>
+<div class="full" id="fullView" onclick="this.style.display='none'"><div id="fullContent"></div></div>
+<div id="chat"><div id="chatHead" onclick="toggleChat()">🤖 25t7 Helper <span>+</span></div><div id="chatBody"><div class="msg">Hi! View posts for free. To comment, order, contact or post, you must login first.</div><div id="chatMsgs"></div><input id="chatInput" placeholder="Ask..."><button onclick="askBot()">Send</button></div></div>
+<script>
+let posts=JSON.parse(localStorage.getItem('posts25t7')||'[]');let channels=JSON.parse(localStorage.getItem('channels25t7')||'[{"name":"General","admin":"25t7"}]');let inbox=JSON.parse(localStorage.getItem('inbox25t7')||'[]');let currentUser=localStorage.getItem('user25t7')||'';
+function isLogged(){return currentUser && currentUser!=='Guest' && currentUser!=='';}
+function save(){localStorage.setItem('posts25t7',JSON.stringify(posts));localStorage.setItem('channels25t7',JSON.stringify(channels));localStorage.setItem('inbox25t7',JSON.stringify(inbox));}
+function show(id){['feed','post','channels','members','contact','account','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');render();}
+function requireLogin(target){if(!isLogged()){alert('Please login first to do this.');show('account');return false;}show(target);return true;}
+function login(){let n=document.getElementById('uName')?.value||document.getElementById('aName')?.value;if(!n)return alert('Enter your name');currentUser=n;localStorage.setItem('user25t7',n);alert('Welcome '+n);show('feed');}
+function publish(){if(!requireLogin('post'))return;let files=document.getElementById('pFiles').files;let title=document.getElementById('pTitle').value||'Untitled Idea';let desc=document.getElementById('pDesc').value;let ch=document.getElementById('pChannel').value;if(files.length===0){posts.unshift({title,desc,ch,user:currentUser,media:[],comments:[]});save();render();show('feed');return;}let pr=[...files].map(f=>new Promise(r=>{let fr=new FileReader();fr.onload=e=>r({type:f.type.startsWith('video')?'video':'image',src:e.target.result});fr.readAsDataURL(f);}));Promise.all(pr).then(media=>{posts.unshift({title,desc,ch,user:currentUser,media,comments:[]});save();render();show('feed');});}
+function comment(i){if(!isLogged()){alert('Please login first to comment.');show('account');return;}let v=prompt('Write your comment:');if(!v)return;posts[i].comments.push(currentUser+': '+v);save();render();}
+function orderPost(i){if(!isLogged()){alert('Please login first to order.');show('account');return;}let p=posts[i];let m=prompt('Order this - Type your order:');if(m){inbox.push('ORDER for '+p.title+' from '+currentUser+': '+m);save();alert('Order sent direct to channel admin / 25t7.');}}
+function createChannel(){if(!isLogged()){alert('Please login first to create channel.');show('account');return;}let n=document.getElementById('chName').value;let a=document.getElementById('chAdmin').value||currentUser;if(!n)return alert('Enter channel name');channels.push({name:n,admin:a});save();render();}
+function contactOwner(){if(!isLogged()){alert('Please login first to contact 25t7.');show('account');return;}let m=document.getElementById('cMsg').value;if(!m)return;inbox.push('From '+(document.getElementById('cName').value||currentUser)+': '+m);save();document.getElementById('cDone').innerText='Sent to 25t7!';render();}
+function adminLogin(){if(document.getElementById('adminPass').value==='25t7Admin123'){document.getElementById('adminPanel').innerHTML='<h3>Admin Dashboard</h3><p>Total Posts: '+posts.length+'</p><h4>Inbox</h4>'+inbox.map(x=>'<div class="msg">'+x+'</div>').join('');}else alert('Wrong password');}
+function openFull(src,type){let f=document.getElementById('fullView');document.getElementById('fullContent').innerHTML=type==='video'?'<video src="'+src+'" controls autoplay></video>':'<img src="'+src+'">';f.style.display='flex';}
+function render(){let chSel=document.getElementById('pChannel');chSel.innerHTML=channels.map(c=>'<option>'+c.name+'</option>').join('');document.getElementById('topUser').innerText=isLogged()?'Logged in as '+currentUser:'Not logged in - You can VIEW only.';document.getElementById('channelList').innerHTML=channels.map(c=>'<div class="card"><b>'+c.name+'</b><p>Login to post, comment & order</p><button onclick="requireLogin(\'post\')">Post in this Channel</button></div>').join('');let html=posts.map((p,i)=>'<div class="card"><b>'+p.title+'</b> <span class="small">• '+p.ch+' • by '+p.user+'</span><p>'+p.desc+'</p><div class="media">'+p.media.map(m=>m.type==='video'?'<video src="'+m.src+'" controls></video>':'<img src="'+m.src+'" onclick="openFull(\''+m.src+'\',\'image\')">').join('')+'</div><div style="margin-top:10px"><button onclick="comment('+i+')">💬 Comment</button> <button class="btn2" onclick="orderPost('+i+')">🛒 Order</button></div><div>'+p.comments.map(c=>'<div class="msg">'+c+'</div>').join('')+'</div></div>').join('')||'<p class="small">No posts yet.</p>';document.getElementById('posts').innerHTML=html;document.getElementById('memberPosts').innerHTML=html;document.getElementById('inbox').innerHTML=inbox.map(x=>'<div class="msg">'+x+'</div>').join('')||'No messages.';}
+function toggleChat(){let b=document.getElementById('chatBody');b.style.display=b.style.display==='block'?'none':'block';}
+function askBot(){let q=document.getElementById('chatInput').value.toLowerCase();let a='Viewing is free. To comment, order, contact 25t7, post or create channel, you MUST login first.';if(q.includes('login'))a='To login: Tap Account > Enter name > Create Account.';if(q.includes('post'))a='Login first, then + Post Idea > Select MULTIPLE images/videos > Publish.';if(q.includes('channel'))a='Login first, then Channels > Enter name > Create.';if(q.includes('order'))a='Login first, then open post > Order Direct.';if(q.includes('comment'))a='Login first, then open post > Comment.';if(q.includes('contact'))a='Login first, then Contact 25t7 > Send.';document.getElementById('chatMsgs').innerHTML+='<div class="msg"><b>You:</b> '+q+'</div><div class="msg"><b>Helper:</b> '+a+'</div>';document.getElementById('chatInput').value='';}
+render();
+</script>
+</body>
+</html>
